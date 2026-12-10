@@ -51,7 +51,7 @@ function PrivacyPolicyPage() {
         </h1>
         <p className="mt-4 font-semibold">Facebuilds LLP</p>
         <p className="mt-2 font-semibold">
-          Proposed Effective Date:{" "}
+          Effective Date:{" "}
           <time dateTime={privacyPolicy.effectiveDate}>{privacyPolicy.displayDate}</time>
         </p>
         {privacyPolicy.sections.map(({ heading, blocks }) => (
