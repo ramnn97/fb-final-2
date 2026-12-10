@@ -7,7 +7,13 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
 
-export default defineConfig(({ mode }) => {
+const config = defineConfig({
+  nitro: { preset: "vercel" },
+  tanstackStart: { server: { entry: "server" } },
+});
+
+export default (env: import("vite").ConfigEnv) => {
+  const { mode } = env;
   // Keep mail credentials on the server while making ignored .env.local work in dev.
   if (mode === "development") {
     const localEnv = loadEnv(mode, process.cwd(), "");
@@ -16,13 +22,5 @@ export default defineConfig(({ mode }) => {
     }
   }
 
-  return {
-    // Build the server endpoint for Vercel instead of the wrapper's Cloudflare default.
-    nitro: { preset: "vercel" },
-    tanstackStart: {
-      // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-      // nitro/vite builds from this
-      server: { entry: "server" },
-    },
-  };
-});
+  return config(env);
+};

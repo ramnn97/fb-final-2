@@ -17,6 +17,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { organization } from "@/lib/seo";
 import BrandLoader from "../components/BrandLoader";
 
 function NotFoundComponent() {
@@ -80,29 +81,30 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "FaceBuilds" },
-      { name: "description", content: "FaceBuilds — personal branding, content, and growth." },
-      { name: "author", content: "FaceBuilds" },
-      { property: "og:title", content: "FaceBuilds" },
-      { property: "og:description", content: "FaceBuilds — personal branding, content, and growth." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap" },
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: "/logo-transparent.png", type: "image/png" },
-    ],
-  }),
+  head: () => {
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: "FaceBuilds" },
+        { name: "description", content: "FaceBuilds — personal branding, content, and growth." },
+        { name: "author", content: "FaceBuilds" },
+      ],
+      links: [
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&display=swap",
+        },
+        {
+          rel: "stylesheet",
+          href: appCss,
+        },
+        { rel: "icon", href: "/facebuilds-favicon.png", type: "image/png", sizes: "96x96" },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -114,6 +116,7 @@ function RootShell({ children }: { children: ReactNode }) {
     <html lang="en">
       <head>
         <HeadContent />
+        <script type="application/ld+json">{JSON.stringify(organization)}</script>
       </head>
       <body>
         {children}
@@ -138,7 +141,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ReactLenis root options={{ anchors: true, lerp: 0.14, wheelMultiplier: 1.1, respectReducedMotion: true }} />
+      <ReactLenis
+        root
+        options={{ anchors: true, lerp: 0.14, wheelMultiplier: 1.1, respectReducedMotion: true }}
+      />
       <LenisScrollSync />
       {startedOnHomePage && pathname === "/" && <BrandLoader />}
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}

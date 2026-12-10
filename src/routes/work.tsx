@@ -1,14 +1,15 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Clapperboard } from "lucide-react";
 import { useEffect, useState } from "react";
 
 export const Route = createFileRoute("/work")({
-  head: () => ({
-    meta: [
-      { title: "Our Work — FaceBuilds" },
-      { name: "description", content: "Watch selected FaceBuilds reels and creative work." },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/work",
+      "Our Work | Facebuilds",
+      "Explore selected Facebuilds reels and creative work in video production, content creation and personal brand building.",
+    ),
   component: WorkPage,
 });
 
@@ -28,7 +29,8 @@ function WorkPage() {
   const [paused, setPaused] = useState(false);
   const [step, setStep] = useState(340);
   const [compact, setCompact] = useState(false);
-  const reducedMotion = typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reducedMotion =
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   useEffect(() => {
     const updateStep = () => {
@@ -42,31 +44,45 @@ function WorkPage() {
 
   useEffect(() => {
     if (paused || reducedMotion) return;
-    const timer = window.setInterval(() => setActiveIndex((index) => (index + 1) % reels.length), 4200);
+    const timer = window.setInterval(
+      () => setActiveIndex((index) => (index + 1) % reels.length),
+      4200,
+    );
     return () => window.clearInterval(timer);
   }, [paused, reducedMotion]);
 
-  const move = (direction: number) => setActiveIndex((index) => (index + direction + reels.length) % reels.length);
+  const move = (direction: number) =>
+    setActiveIndex((index) => (index + direction + reels.length) % reels.length);
 
   return (
     <main className="work-page">
       <header className="work-header">
-        <Link to="/" className="work-brand" aria-label="FaceBuilds home"><img src="/logo-transparent.png" alt="FaceBuilds" /></Link>
+        <Link to="/" className="work-brand" aria-label="FaceBuilds home">
+          <img src="/logo-transparent.png" alt="FaceBuilds" />
+        </Link>
         <nav className="work-nav" aria-label="Main navigation">
-          <Link to="/work" aria-current="page">Work</Link>
+          <Link to="/work" aria-current="page">
+            Work
+          </Link>
           <Link to="/client">Client</Link>
           <Link to="/career">Career</Link>
           <Link to="/solutions">Solutions</Link>
         </nav>
-        <Link to="/" className="work-back"><ArrowLeft size={14} aria-hidden="true" /> Back home</Link>
+        <Link to="/" className="work-back">
+          <ArrowLeft size={14} aria-hidden="true" /> Back home
+        </Link>
       </header>
 
       <section className="work-page-main" aria-labelledby="work-title">
         <div className="work-glow" aria-hidden="true" />
         <div className="work-heading">
-          <p className="work-eyebrow"><Clapperboard size={13} aria-hidden="true" /> FaceBuilds / Selected reels</p>
+          <p className="work-eyebrow">
+            <Clapperboard size={13} aria-hidden="true" /> FaceBuilds / Selected reels
+          </p>
           <h1 id="work-title">Our Work</h1>
-          <p className="work-subtitle">A moving look at the stories, people, and moments we help bring to life.</p>
+          <p className="work-subtitle">
+            A moving look at the stories, people, and moments we help bring to life.
+          </p>
         </div>
 
         <div
@@ -74,7 +90,9 @@ function WorkPage() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
           onFocus={() => setPaused(true)}
-          onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false);
+          }}
           onKeyDown={(event) => {
             if (event.key === "ArrowRight") move(1);
             if (event.key === "ArrowLeft") move(-1);
@@ -113,7 +131,15 @@ function WorkPage() {
                 </div>
                 <div className="work-card-top">
                   <span className="work-card-number">{String(index + 1).padStart(2, "0")}</span>
-                  <a className="work-card-link" href={url} target="_blank" rel="noreferrer" aria-label={`Open reel ${index + 1} on Instagram`}><ArrowUpRight size={17} aria-hidden="true" /></a>
+                  <a
+                    className="work-card-link"
+                    href={url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={`Open reel ${index + 1} on Instagram`}
+                  >
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </a>
                 </div>
               </article>
             );
@@ -121,11 +147,19 @@ function WorkPage() {
         </div>
 
         <div className="work-carousel-controls" aria-label="Reel carousel controls">
-          <button type="button" onClick={() => move(-1)} aria-label="Previous reels"><ArrowLeft size={17} aria-hidden="true" /></button>
-          <span className="work-carousel-count" aria-live="polite">{String(activeIndex + 1).padStart(2, "0")} / {String(reels.length).padStart(2, "0")}</span>
-          <button type="button" onClick={() => move(1)} aria-label="Next reels"><ArrowRight size={17} aria-hidden="true" /></button>
+          <button type="button" onClick={() => move(-1)} aria-label="Previous reels">
+            <ArrowLeft size={17} aria-hidden="true" />
+          </button>
+          <span className="work-carousel-count" aria-live="polite">
+            {String(activeIndex + 1).padStart(2, "0")} / {String(reels.length).padStart(2, "0")}
+          </span>
+          <button type="button" onClick={() => move(1)} aria-label="Next reels">
+            <ArrowRight size={17} aria-hidden="true" />
+          </button>
         </div>
-        <p className="work-carousel-hint">Move through the work <span aria-hidden="true">·</span> Tap a card to open its reel</p>
+        <p className="work-carousel-hint">
+          Move through the work <span aria-hidden="true">·</span> Tap a card to open its reel
+        </p>
       </section>
     </main>
   );

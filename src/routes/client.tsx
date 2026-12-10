@@ -1,13 +1,14 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 
 export const Route = createFileRoute("/client")({
-  head: () => ({
-    meta: [
-      { title: "Our Clients — FaceBuilds" },
-      { name: "description", content: "Meet the people and brands growing with FaceBuilds." },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/client",
+      "Our Clients | Facebuilds",
+      "Meet the doctors, founders and professionals who work with Facebuilds to grow their personal brands.",
+    ),
   component: ClientPage,
 });
 
@@ -29,7 +30,10 @@ function ClientMarquee({ items, reverse = false }: { items: typeof clients; reve
           {items.map((client) => (
             <figure className="career-hero-card" key={client.image}>
               <img src={`/clients/${client.image}.png`} alt={client.name} />
-              <figcaption><span>{client.name}</span><i>{client.followers}</i></figcaption>
+              <figcaption>
+                <span>{client.name}</span>
+                <i>{client.followers}</i>
+              </figcaption>
             </figure>
           ))}
         </div>
@@ -45,14 +49,27 @@ function ClientPage() {
         <Link to="/" className="career-experience-brand" aria-label="FaceBuilds home">
           <img src="/logo-transparent.png" alt="FaceBuilds" />
         </Link>
-        <Link to="/" className="career-nav-cta"><ArrowLeft aria-hidden="true" /> Back home</Link>
+        <Link to="/" className="career-nav-cta">
+          <ArrowLeft aria-hidden="true" /> Back home
+        </Link>
       </header>
 
       <section className="career-hero client-hero" aria-labelledby="client-title">
         <div className="career-hero-copy">
-          <h1 id="client-title">Every great name<br />has a story worth<br /><em>telling.</em></h1>
-          <p className="career-hero-description">We turn expertise, ideas and individuality into powerful personal brands that build influence, earn trust and create lasting impact.</p>
-          <Link className="career-primary-link" to="/career">Explore opportunities <ArrowUpRight aria-hidden="true" /></Link>
+          <h1 id="client-title">
+            Every great name
+            <br />
+            has a story worth
+            <br />
+            <em>telling.</em>
+          </h1>
+          <p className="career-hero-description">
+            We turn expertise, ideas and individuality into powerful personal brands that build
+            influence, earn trust and create lasting impact.
+          </p>
+          <Link className="career-primary-link" to="/career">
+            Explore opportunities <ArrowUpRight aria-hidden="true" />
+          </Link>
           <span className="career-hero-note">CREATIVE THINKING. REAL PEOPLE. WORK THAT MOVES.</span>
         </div>
 
@@ -63,15 +80,25 @@ function ClientPage() {
             <ClientMarquee items={clients.filter((_, index) => index % 2 === 1)} reverse />
           </div>
           <div className="career-float-card career-float-card-blue" aria-hidden="true">
-            <strong>YOUR STORY<br /><span>YOUR INFLUENCE</span></strong>
+            <strong>
+              YOUR STORY
+              <br />
+              <span>YOUR INFLUENCE</span>
+            </strong>
             <ArrowUpRight />
           </div>
           <div className="career-float-card career-float-card-note" aria-hidden="true">
-            <strong>TURN EXPERTISE<br />INTO AUTHORITY</strong>
+            <strong>
+              TURN EXPERTISE
+              <br />
+              INTO AUTHORITY
+            </strong>
           </div>
         </div>
 
-        <Link className="career-scroll-cue" to="/career#application">MEET THE TEAM <ArrowDown aria-hidden="true" /></Link>
+        <Link className="career-scroll-cue" to="/career" hash="application">
+          MEET THE TEAM <ArrowDown aria-hidden="true" />
+        </Link>
       </section>
     </main>
   );

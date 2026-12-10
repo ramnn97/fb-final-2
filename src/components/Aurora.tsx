@@ -91,7 +91,12 @@ export default function Aurora({
 
     let renderer: Renderer;
     try {
-      renderer = new Renderer({ alpha: true, premultipliedAlpha: true, antialias: true, dpr: Math.min(window.devicePixelRatio || 1, 1.5) });
+      renderer = new Renderer({
+        alpha: true,
+        premultipliedAlpha: true,
+        antialias: true,
+        dpr: Math.min(window.devicePixelRatio || 1, 1.5),
+      });
     } catch {
       return;
     }
@@ -102,25 +107,27 @@ export default function Aurora({
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
     gl.canvas.style.cssText = "display:block;width:100%;height:100%;";
 
-    const colors = (stops: [string, string, string]) => stops.map((hex) => {
-      const color = new Color(hex);
-      return [color.r, color.g, color.b];
-    });
+    const colors = (stops: [string, string, string]) =>
+      stops.map((hex) => {
+        const color = new Color(hex);
+        return [color.r, color.g, color.b];
+      });
 
+    const initial = propsRef.current;
     const program = new Program(gl, {
       vertex: vertexShader,
       fragment: fragmentShader,
       uniforms: {
         uTime: { value: 0 },
-        uAmplitude: { value: amplitude },
-        uColorStops: { value: colors(colorStops) },
+        uAmplitude: { value: initial.amplitude },
+        uColorStops: { value: colors(initial.colorStops) },
         uResolution: { value: [1, 1] },
-        uBlend: { value: blend },
-        uLightMode: { value: lightMode ? 1 : 0 },
+        uBlend: { value: initial.blend },
+        uLightMode: { value: initial.lightMode ? 1 : 0 },
       },
     });
     const geometry = new Triangle(gl);
-    if (geometry.attributes.uv) delete geometry.attributes.uv;
+    if (geometry.attributes["uv"]) delete geometry.attributes["uv"];
     const mesh = new Mesh(gl, { geometry, program });
 
     const resize = () => {
@@ -128,7 +135,7 @@ export default function Aurora({
       const height = container.clientHeight;
       if (!width || !height) return;
       renderer.setSize(width, height);
-      program.uniforms.uResolution.value = [width * renderer.dpr, height * renderer.dpr];
+      program.uniforms["uResolution"].value = [width * renderer.dpr, height * renderer.dpr];
       renderer.render({ scene: mesh });
     };
     const resizeObserver = new ResizeObserver(resize);
@@ -143,18 +150,22 @@ export default function Aurora({
     const draw = (now: number) => {
       frame = 0;
       const current = propsRef.current;
-      program.uniforms.uTime.value = now * 0.001 * current.speed;
-      program.uniforms.uAmplitude.value = current.amplitude;
-      program.uniforms.uBlend.value = current.blend;
-      program.uniforms.uLightMode.value = current.lightMode ? 1 : 0;
-      program.uniforms.uColorStops.value = colors(current.colorStops);
+      program.uniforms["uTime"].value = now * 0.001 * current.speed;
+      program.uniforms["uAmplitude"].value = current.amplitude;
+      program.uniforms["uBlend"].value = current.blend;
+      program.uniforms["uLightMode"].value = current.lightMode ? 1 : 0;
+      program.uniforms["uColorStops"].value = colors(current.colorStops);
       renderer.render({ scene: mesh });
       if (visible && !reducedMotion) frame = requestAnimationFrame(draw);
     };
     const observer = new IntersectionObserver(([entry]) => {
+      if (!entry) return;
       visible = entry.isIntersecting;
       if (visible && !reducedMotion && !frame) frame = requestAnimationFrame(draw);
-      if (!visible && frame) cancelAnimationFrame(frame);
+      if (!visible && frame) {
+        cancelAnimationFrame(frame);
+        frame = 0;
+      }
     });
     observer.observe(container);
     if (!reducedMotion) frame = requestAnimationFrame(draw);
