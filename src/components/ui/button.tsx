@@ -11,7 +11,8 @@ const buttonVariants = cva(
       variant: {
         default: "bg-primary text-primary-foreground shadow hover:bg-primary/90",
         hero: "rounded-full bg-primary text-primary-foreground hover:bg-primary/85",
-        heroOutline: "rounded-full border border-border bg-background text-foreground hover:bg-secondary",
+        heroOutline:
+          "rounded-full border border-border bg-background text-foreground hover:bg-secondary",
         orbit: "rounded-full border border-border bg-background text-foreground hover:bg-secondary",
         destructive: "bg-destructive text-destructive-foreground shadow-sm hover:bg-destructive/90",
         outline:

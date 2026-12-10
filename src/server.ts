@@ -29,19 +29,28 @@ function encodeBase64(bytes: Uint8Array): string {
 async function sendCareerApplication(request: Request, env: unknown): Promise<Response> {
   if (request.method !== "POST") return jsonResponse({ error: "Method not allowed." }, 405);
 
-  const runtimeEnv = env && typeof env === "object" ? env as Record<string, unknown> : {};
+  const runtimeEnv = env && typeof env === "object" ? (env as Record<string, unknown>) : {};
   const processEnv = typeof process === "undefined" ? {} : process.env;
-  const apiKey = String(runtimeEnv.RESEND_API_KEY ?? processEnv.RESEND_API_KEY ?? "");
-  const sender = String(runtimeEnv.CAREER_EMAIL_FROM ?? processEnv.CAREER_EMAIL_FROM ?? "");
+  const apiKey = String(runtimeEnv["RESEND_API_KEY"] ?? processEnv["RESEND_API_KEY"] ?? "");
+  const sender = String(runtimeEnv["CAREER_EMAIL_FROM"] ?? processEnv["CAREER_EMAIL_FROM"] ?? "");
   if (!apiKey || !sender) {
-    return jsonResponse({ error: "Application email isn’t configured yet. Please email careers@facebuilds.com directly." }, 503);
+    return jsonResponse(
+      {
+        error:
+          "Application email isn’t configured yet. Please email careers@facebuilds.com directly.",
+      },
+      503,
+    );
   }
 
   let fields: FormData;
   try {
     fields = await request.formData();
   } catch {
-    return jsonResponse({ error: "Please complete the application form and attach your resume." }, 400);
+    return jsonResponse(
+      { error: "Please complete the application form and attach your resume." },
+      400,
+    );
   }
 
   const role = String(fields.get("role") ?? "").trim();
@@ -51,11 +60,24 @@ async function sendCareerApplication(request: Request, env: unknown): Promise<Re
   const message = String(fields.get("message") ?? "").trim();
   const attachment = fields.get("attachment");
 
-  if (!role || !name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !message || !(attachment instanceof File) || !attachment.size) {
-    return jsonResponse({ error: "Please complete all required fields and attach your resume." }, 400);
+  if (
+    !role ||
+    !name ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
+    !message ||
+    !(attachment instanceof File) ||
+    !attachment.size
+  ) {
+    return jsonResponse(
+      { error: "Please complete all required fields and attach your resume." },
+      400,
+    );
   }
   if (attachment.size > maxCareerAttachmentSize) {
-    return jsonResponse({ error: "Your file is larger than 10 MB. Please choose a smaller file." }, 413);
+    return jsonResponse(
+      { error: "Your file is larger than 10 MB. Please choose a smaller file." },
+      413,
+    );
   }
   if (!/\.(pdf|doc|docx)$/i.test(attachment.name)) {
     return jsonResponse({ error: "Please upload a PDF, DOC, or DOCX file." }, 400);
@@ -87,7 +109,11 @@ async function sendCareerApplication(request: Request, env: unknown): Promise<Re
     });
     if (!emailResponse.ok) {
       const providerDetail = await emailResponse.text();
-      console.error("Career application email provider rejected the message:", emailResponse.status, providerDetail);
+      console.error(
+        "Career application email provider rejected the message:",
+        emailResponse.status,
+        providerDetail,
+      );
       let providerMessage = "";
       try {
         const providerError = JSON.parse(providerDetail) as { message?: unknown };
@@ -98,17 +124,41 @@ async function sendCareerApplication(request: Request, env: unknown): Promise<Re
 
       const detail = providerMessage.toLowerCase();
       if (emailResponse.status === 401) {
-        return jsonResponse({ error: "Application email credentials are invalid. Please email careers@facebuilds.com directly while we fix delivery." }, 502);
+        return jsonResponse(
+          {
+            error:
+              "Application email credentials are invalid. Please email careers@facebuilds.com directly while we fix delivery.",
+          },
+          502,
+        );
       }
       if (/domain/.test(detail) && /(verif|authoriz|valid)/.test(detail)) {
-        return jsonResponse({ error: "Application email is not configured for delivery yet. Please email careers@facebuilds.com directly." }, 502);
+        return jsonResponse(
+          {
+            error:
+              "Application email is not configured for delivery yet. Please email careers@facebuilds.com directly.",
+          },
+          502,
+        );
       }
-      return jsonResponse({ error: "We couldn’t send your application right now. Please email careers@facebuilds.com directly." }, 502);
+      return jsonResponse(
+        {
+          error:
+            "We couldn’t send your application right now. Please email careers@facebuilds.com directly.",
+        },
+        502,
+      );
     }
     return jsonResponse({ message: "Application sent." });
   } catch (error) {
     console.error("Career application email delivery failed:", error);
-    return jsonResponse({ error: "We couldn’t send your application right now. Please email careers@facebuilds.com directly." }, 502);
+    return jsonResponse(
+      {
+        error:
+          "We couldn’t send your application right now. Please email careers@facebuilds.com directly.",
+      },
+      502,
+    );
   }
 }
 
@@ -158,6 +208,15 @@ export default {
       }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
+      if (response.status === 404) {
+        const headers = new Headers(response.headers);
+        headers.set("X-Robots-Tag", "noindex");
+        return new Response(response.body, {
+          status: response.status,
+          statusText: response.statusText,
+          headers,
+        });
+      }
       return await normalizeCatastrophicSsrResponse(response);
     } catch (error) {
       console.error(error);

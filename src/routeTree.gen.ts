@@ -13,7 +13,9 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as CareerRouteImport } from './routes/career'
 import { Route as Career2RouteImport } from './routes/career 2'
 import { Route as ClientRouteImport } from './routes/client'
+import { Route as PrivacyPolicyRouteImport } from './routes/privacy-policy'
 import { Route as SolutionsRouteImport } from './routes/solutions'
+import { Route as TermsAndConditionsRouteImport } from './routes/terms-and-conditions'
 import { Route as WorkRouteImport } from './routes/work'
 
 const IndexRoute = IndexRouteImport.update({
@@ -36,9 +38,19 @@ const ClientRoute = ClientRouteImport.update({
   path: '/client',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrivacyPolicyRoute = PrivacyPolicyRouteImport.update({
+  id: '/privacy-policy',
+  path: '/privacy-policy',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SolutionsRoute = SolutionsRouteImport.update({
   id: '/solutions',
   path: '/solutions',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsAndConditionsRoute = TermsAndConditionsRouteImport.update({
+  id: '/terms-and-conditions',
+  path: '/terms-and-conditions',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WorkRoute = WorkRouteImport.update({
@@ -52,7 +64,9 @@ export interface FileRoutesByFullPath {
   '/career': typeof CareerRoute
   '/career 2': typeof Career2Route
   '/client': typeof ClientRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/solutions': typeof SolutionsRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesByTo {
@@ -60,7 +74,9 @@ export interface FileRoutesByTo {
   '/career': typeof CareerRoute
   '/career 2': typeof Career2Route
   '/client': typeof ClientRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/solutions': typeof SolutionsRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/work': typeof WorkRoute
 }
 export interface FileRoutesById {
@@ -69,21 +85,41 @@ export interface FileRoutesById {
   '/career': typeof CareerRoute
   '/career 2': typeof Career2Route
   '/client': typeof ClientRoute
+  '/privacy-policy': typeof PrivacyPolicyRoute
   '/solutions': typeof SolutionsRoute
+  '/terms-and-conditions': typeof TermsAndConditionsRoute
   '/work': typeof WorkRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/career' | '/career 2' | '/client' | '/solutions' | '/work'
+  fullPaths:
+    | '/'
+    | '/career'
+    | '/career 2'
+    | '/client'
+    | '/privacy-policy'
+    | '/solutions'
+    | '/terms-and-conditions'
+    | '/work'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/career' | '/career 2' | '/client' | '/solutions' | '/work'
+  to:
+    | '/'
+    | '/career'
+    | '/career 2'
+    | '/client'
+    | '/privacy-policy'
+    | '/solutions'
+    | '/terms-and-conditions'
+    | '/work'
   id:
     | '__root__'
     | '/'
     | '/career'
     | '/career 2'
     | '/client'
+    | '/privacy-policy'
     | '/solutions'
+    | '/terms-and-conditions'
     | '/work'
   fileRoutesById: FileRoutesById
 }
@@ -92,7 +128,9 @@ export interface RootRouteChildren {
   CareerRoute: typeof CareerRoute
   Career2Route: typeof Career2Route
   ClientRoute: typeof ClientRoute
+  PrivacyPolicyRoute: typeof PrivacyPolicyRoute
   SolutionsRoute: typeof SolutionsRoute
+  TermsAndConditionsRoute: typeof TermsAndConditionsRoute
   WorkRoute: typeof WorkRoute
 }
 
@@ -126,11 +164,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ClientRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/privacy-policy': {
+      id: '/privacy-policy'
+      path: '/privacy-policy'
+      fullPath: '/privacy-policy'
+      preLoaderRoute: typeof PrivacyPolicyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/solutions': {
       id: '/solutions'
       path: '/solutions'
       fullPath: '/solutions'
       preLoaderRoute: typeof SolutionsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms-and-conditions': {
+      id: '/terms-and-conditions'
+      path: '/terms-and-conditions'
+      fullPath: '/terms-and-conditions'
+      preLoaderRoute: typeof TermsAndConditionsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/work': {
@@ -148,7 +200,9 @@ const rootRouteChildren: RootRouteChildren = {
   CareerRoute: CareerRoute,
   Career2Route: Career2Route,
   ClientRoute: ClientRoute,
+  PrivacyPolicyRoute: PrivacyPolicyRoute,
   SolutionsRoute: SolutionsRoute,
+  TermsAndConditionsRoute: TermsAndConditionsRoute,
   WorkRoute: WorkRoute,
 }
 export const routeTree = rootRouteImport

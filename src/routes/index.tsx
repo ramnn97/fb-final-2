@@ -1,3 +1,4 @@
+import { pageHead } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, BriefcaseBusiness, Clapperboard, Lightbulb, UsersRound } from "lucide-react";
@@ -9,16 +10,12 @@ import { BubbleMenu } from "@/components/BubbleMenu";
 import portrait from "@/assets/mindly-wire-blue.webp";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title: "We give your expertise a face" },
-      { name: "description", content: "A beautiful space to capture ideas, make sense of your thoughts, and find your focus." },
-      { property: "og:title", content: "We give your expertise a face" },
-      { property: "og:description", content: "Capture ideas, organize your thoughts, and find your focus in one beautiful space." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/",
+      "Personal Branding Agency in Pune | Facebuilds",
+      "Build a powerful personal brand with Facebuilds. We help doctors, founders and professionals grow through strategic content creation, video production and digital marketing.",
+    ),
   component: Home,
 });
 
@@ -67,7 +64,8 @@ function HomeOrbit() {
   function onPointerUp(event: React.PointerEvent<HTMLDivElement>) {
     drag.current = null;
     setDragging(false);
-    if (stage.current?.hasPointerCapture(event.pointerId)) stage.current.releasePointerCapture(event.pointerId);
+    if (stage.current?.hasPointerCapture(event.pointerId))
+      stage.current.releasePointerCapture(event.pointerId);
   }
 
   const orbitCards = ideas.map(({ title, phase }) => {
@@ -80,36 +78,111 @@ function HomeOrbit() {
     const rotateZ = (-horizontal * 6).toFixed(4);
     const scale = (0.82 + (depth + 1) * 0.12).toFixed(4);
     return {
-      node: <div
-        className="problem-label"
-        key={title}
-        style={{ left: `${left}%`, top: `${top}%`, zIndex: depth >= 0 ? 8 : 5, transform: `translate(-50%, -50%) perspective(650px) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})` }}
-      >
-        {title}
-      </div>,
+      node: (
+        <div
+          className="problem-label"
+          key={title}
+          style={{
+            left: `${left}%`,
+            top: `${top}%`,
+            zIndex: depth >= 0 ? 8 : 5,
+            transform: `translate(-50%, -50%) perspective(650px) rotateY(${rotateY}deg) rotateZ(${rotateZ}deg) scale(${scale})`,
+          }}
+        >
+          {title}
+        </div>
+      ),
     };
   });
 
   return (
     <div className="orbit-scene">
       <div className="orbit-ring orbit-ring-back" aria-hidden="true" />
-      <div className="orbit-layer" aria-hidden="true">{orbitCards.map((card) => card.node)}</div>
-      <div className="portrait-wrap"><img src={portrait} alt="Abstract wire-line portrait representing the inner workings of a mind" width={1728} height={2304} decoding="async" fetchPriority="high" draggable={false} /></div>
+      <div className="orbit-layer" aria-hidden="true">
+        {orbitCards.map((card) => card.node)}
+      </div>
+      <div className="portrait-wrap">
+        <img
+          src={portrait}
+          alt="Abstract wire-line portrait representing the inner workings of a mind"
+          width={1728}
+          height={2304}
+          decoding="async"
+          fetchPriority="high"
+          draggable={false}
+        />
+      </div>
       <div className="orbit-ring orbit-ring-front" aria-hidden="true" />
-      <div className={`orbit-stage${dragging ? " is-dragging" : ""}`} ref={stage} onPointerDown={onPointerDown} onPointerMove={onPointerMove} onPointerUp={onPointerUp} onPointerCancel={onPointerUp} aria-label="Drag to spin the brand challenges around the portrait" />
+      <div
+        className={`orbit-stage${dragging ? " is-dragging" : ""}`}
+        ref={stage}
+        onPointerDown={onPointerDown}
+        onPointerMove={onPointerMove}
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}
+        aria-label="Drag to spin the brand challenges around the portrait"
+      />
     </div>
   );
 }
 
 const storyCards = [
-  { title: "Personal Branding", description: "We position doctors and professionals as top authorities in their niche through strategic, compelling branding that builds lasting trust.", accent: "reach", image: "/story-card-01.png" },
-  { title: "PR Management", description: "We amplify your reach through strategic content distribution and securing high-impact podcast features to elevate your industry presence.", accent: "story", image: "/story-card-02.png" },
-  { title: "AI Content Creation", description: "We generate cutting-edge AI avatars and produce dynamic AI videos to scale your personal brand effortlessly and innovatively.", accent: "trust", image: "/story-card-03.png" },
-  { title: "Podcast Production", description: "We handle everything from recording to final editing, delivering professional-grade podcasts that engage your audience and build your brand.", accent: "growth", image: "/story-card-04.png" },
-  { title: "Performance Marketing", description: "We drive measurable growth and high-quality leads using data-driven, targeted ad campaigns designed to maximize your return on investment.", accent: "voice", image: "/story-card-05.png" },
-  { title: "Event Shoot Production", description: "We capture your live events with cinematic precision, delivering high-quality visual content that perfectly showcases your brand's true impact.", accent: "clarity", image: "/story-card-06.png" },
-  { title: "Influencer Marketing", description: "We bridge the gap, connecting impactful influencers with your brand, and securing premium brand partnerships for our own clients.", accent: "confidence", image: "/story-card-07.png" },
-  { title: "AI Automation & Funnels", description: "We build powerful n8n workflows and custom WhatsApp funnel automations to streamline your lead generation and scale your business effortlessly.", accent: "impact", image: "/story-card-08.png" },
+  {
+    title: "Personal Branding",
+    description:
+      "We position doctors and professionals as top authorities in their niche through strategic, compelling branding that builds lasting trust.",
+    accent: "reach",
+    image: "/story-card-01.webp",
+  },
+  {
+    title: "PR Management",
+    description:
+      "We amplify your reach through strategic content distribution and securing high-impact podcast features to elevate your industry presence.",
+    accent: "story",
+    image: "/story-card-02.webp",
+  },
+  {
+    title: "AI Content Creation",
+    description:
+      "We generate cutting-edge AI avatars and produce dynamic AI videos to scale your personal brand effortlessly and innovatively.",
+    accent: "trust",
+    image: "/story-card-03.webp",
+  },
+  {
+    title: "Podcast Production",
+    description:
+      "We handle everything from recording to final editing, delivering professional-grade podcasts that engage your audience and build your brand.",
+    accent: "growth",
+    image: "/story-card-04.webp",
+  },
+  {
+    title: "Performance Marketing",
+    description:
+      "We drive measurable growth and high-quality leads using data-driven, targeted ad campaigns designed to maximize your return on investment.",
+    accent: "voice",
+    image: "/story-card-05.webp",
+  },
+  {
+    title: "Event Shoot Production",
+    description:
+      "We capture your live events with cinematic precision, delivering high-quality visual content that perfectly showcases your brand's true impact.",
+    accent: "clarity",
+    image: "/story-card-06.webp",
+  },
+  {
+    title: "Influencer Marketing",
+    description:
+      "We bridge the gap, connecting impactful influencers with your brand, and securing premium brand partnerships for our own clients.",
+    accent: "confidence",
+    image: "/story-card-07.webp",
+  },
+  {
+    title: "AI Automation & Funnels",
+    description:
+      "We build powerful n8n workflows and custom WhatsApp funnel automations to streamline your lead generation and scale your business effortlessly.",
+    accent: "impact",
+    image: "/story-card-08.webp",
+  },
 ];
 
 function Home() {
@@ -138,20 +211,23 @@ function Home() {
   useEffect(() => {
     let cancelled = false;
     let context: { revert: () => void } | undefined;
-    let media: { add: (conditions: string, callback: () => void) => void; revert: () => void } | undefined;
+    let media:
+      { add: (conditions: string, callback: () => void) => void; revert: () => void } | undefined;
 
     void (async () => {
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
       ]);
-      if (cancelled || !storySection.current || !storyViewport.current || !storyTrack.current) return;
+      if (cancelled || !storySection.current || !storyViewport.current || !storyTrack.current)
+        return;
 
       gsap.registerPlugin(ScrollTrigger);
       context = gsap.context(() => {
         media = gsap.matchMedia();
         media.add("(min-width: 801px)", () => {
-          const distance = () => Math.max(0, storyTrack.current!.scrollWidth - storyViewport.current!.clientWidth);
+          const distance = () =>
+            Math.max(0, storyTrack.current!.scrollWidth - storyViewport.current!.clientWidth);
           gsap.to(storyTrack.current, {
             x: () => -distance(),
             ease: "none",
@@ -178,70 +254,131 @@ function Home() {
 
   return (
     <>
-    <main>
-      <div className="page-frame">
-        <header className="site-header home-header">
-          <a className="wordmark home-wordmark" href="#top" aria-label="FaceBuilds home">
-            <img className="brand-monogram" src="/logo-transparent.png" alt="" />
-          </a>
-          <nav className="main-nav" aria-label="Main navigation">
-            <Link to="/work"><Clapperboard size={18} strokeWidth={2} aria-hidden="true" />Work</Link>
-            <Link to="/client"><UsersRound size={18} strokeWidth={2} aria-hidden="true" />Client</Link>
-            <Link to="/career"><BriefcaseBusiness size={18} strokeWidth={2} aria-hidden="true" />Career</Link>
-            <Link to="/solutions"><Lightbulb size={18} strokeWidth={2} aria-hidden="true" />Solution</Link>
-          </nav>
-          <a className="header-action home-explore" href="https://calendly.com/facebuilds" target="_blank" rel="noreferrer">Let’s talk <ArrowUpRight size={15} strokeWidth={1.8} /></a>
-          <BubbleMenu />
-        </header>
+      <main>
+        <div className="page-frame">
+          <header className="site-header home-header">
+            <a className="wordmark home-wordmark" href="#top" aria-label="FaceBuilds home">
+              <img className="brand-monogram" src="/logo-transparent.png" alt="" />
+            </a>
+            <nav className="main-nav" aria-label="Main navigation">
+              <Link to="/work">
+                <Clapperboard size={18} strokeWidth={2} aria-hidden="true" />
+                Work
+              </Link>
+              <Link to="/client" aria-label="Clients and their stories">
+                <UsersRound size={18} strokeWidth={2} aria-hidden="true" />
+                Clients
+              </Link>
+              <Link to="/career" aria-label="Careers and opportunities">
+                <BriefcaseBusiness size={18} strokeWidth={2} aria-hidden="true" />
+                Careers
+              </Link>
+              <Link to="/solutions" aria-label="Solutions for personal branding">
+                <Lightbulb size={18} strokeWidth={2} aria-hidden="true" />
+                Solutions
+              </Link>
+            </nav>
+            <a
+              className="header-action home-explore"
+              href="https://calendly.com/facebuilds"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Let’s talk <ArrowUpRight size={15} strokeWidth={1.8} />
+            </a>
+            <BubbleMenu />
+          </header>
 
-        <section className="hero" id="top">
-          <div className="hero-copy">
-            <h1>
-              <span className="hero-title-left">We give your</span>
-              <br className="hero-title-break" />
-              <span className="hero-title-right"><em>expertise a <span className="brand-blue">face</span></em></span>
-            </h1>
-          </div>
+          <section className="hero" id="top">
+            <div className="hero-copy">
+              <h1>
+                <span className="hero-title-left">We give your</span>
+                <br className="hero-title-break" />
+                <span className="hero-title-right">
+                  <em>
+                    expertise a <span className="brand-blue">face</span>
+                  </em>
+                </span>
+              </h1>
+            </div>
 
-          <HomeOrbit />
-          <div className="hero-stat hero-stat-left">
-            <strong className="hero-stat-value">1<span>B+</span></strong>
-            <span className="hero-stat-label">Views</span>
-            <small>All Organically<br />Within an Year</small>
+            <HomeOrbit />
+            <div className="hero-stat hero-stat-left">
+              <strong className="hero-stat-value">
+                1<span>B+</span>
+              </strong>
+              <span className="hero-stat-label">Views</span>
+              <small>
+                All Organically
+                <br />
+                Within an Year
+              </small>
+            </div>
+            <div className="hero-stat hero-stat-right">
+              <strong className="hero-stat-value">
+                {Math.round(50 * statsProgress)}
+                <span>+</span>
+              </strong>
+              <span className="hero-stat-label">Clients</span>
+              <small>Across the Globe</small>
+            </div>
+          </section>
+        </div>
+
+        <section
+          className="story-section"
+          id="features"
+          aria-labelledby="home-services-title"
+          ref={storySection}
+        >
+          <div className="story-heading">
+            <div>
+              <h2 id="home-services-title">
+                Make your expertise
+                <br />
+                <em>impossible to miss.</em>
+              </h2>
+            </div>
+            <p className="story-intro">
+              We help doctors, founders, and professionals build their personal brands through
+              strategy, content creation, and video production.
+            </p>
           </div>
-          <div className="hero-stat hero-stat-right">
-            <strong className="hero-stat-value">{Math.round(50 * statsProgress)}<span>+</span></strong>
-            <span className="hero-stat-label">Clients</span>
-            <small>Across the Globe</small>
+          <div className="story-viewport" ref={storyViewport}>
+            <div className="story-track" ref={storyTrack}>
+              {storyCards.map((card, index) => (
+                <article className={`story-card story-card-${card.accent}`} key={card.title}>
+                  <span className="story-card-number">{String(index + 1).padStart(2, "0")}.</span>
+                  <div
+                    className={`story-card-art${card.image ? " has-image" : ""}`}
+                    aria-hidden="true"
+                  >
+                    {card.image ? (
+                      <img src={card.image} alt="" loading="lazy" decoding="async" />
+                    ) : (
+                      <>
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                      </>
+                    )}
+                  </div>
+                  <div className="story-card-copy">
+                    <h3>{card.title}</h3>
+                    <p>{card.description}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
-      </div>
 
-      <section className="story-section" id="features" ref={storySection}>
-        <div className="story-heading">
-          <div><h2>Make your expertise<br /><em>impossible to miss.</em></h2></div>
-          <p className="story-intro">A clear point of view. A story people remember. A personal brand built around what makes you, you.</p>
-        </div>
-        <div className="story-viewport" ref={storyViewport}>
-          <div className="story-track" ref={storyTrack}>
-            {storyCards.map((card, index) => (
-              <article className={`story-card story-card-${card.accent}`} key={card.title}>
-                <span className="story-card-number">{String(index + 1).padStart(2, "0")}.</span>
-                <div className={`story-card-art${card.image ? " has-image" : ""}`} aria-hidden="true">
-                  {card.image ? <img src={card.image} alt="" loading="lazy" /> : <><span /><span /><span /><span /></>}
-                </div>
-                <div className="story-card-copy"><h3>{card.title}</h3><p>{card.description}</p></div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <TrustedClients compact />
-      <WhyChooseSection />
-      <TestimonialSection />
-    </main>
-    <SiteFooter />
+        <TrustedClients compact />
+        <WhyChooseSection />
+        <TestimonialSection />
+      </main>
+      <SiteFooter />
     </>
   );
 }

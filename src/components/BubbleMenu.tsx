@@ -11,9 +11,14 @@ type BubbleMenuItem = {
 const items: BubbleMenuItem[] = [
   { label: "Home", href: "#top", number: "00" },
   { label: "Work", href: "/work", number: "01" },
-  { label: "Client", href: "/client", number: "02" },
-  { label: "Career", href: "/career", number: "03" },
-  { label: "Solution", href: "/solutions", number: "04" },
+  { label: "Clients", href: "/client", number: "02", ariaLabel: "Clients and their stories" },
+  { label: "Careers", href: "/career", number: "03", ariaLabel: "Careers and opportunities" },
+  {
+    label: "Solutions",
+    href: "/solutions",
+    number: "04",
+    ariaLabel: "Solutions for personal branding",
+  },
   { label: "Let’s talk", href: "https://calendly.com/facebuilds", number: "05" },
 ];
 
@@ -37,7 +42,13 @@ export function BubbleMenu() {
       gsap.set(overlay, { display: "flex" });
       gsap.set(links, { y: 24, autoAlpha: 0 });
       links.forEach((link, index) => {
-        gsap.to(link, { y: 0, autoAlpha: 1, duration: 0.38, delay: index * 0.055, ease: "power3.out" });
+        gsap.to(link, {
+          y: 0,
+          autoAlpha: 1,
+          duration: 0.38,
+          delay: index * 0.055,
+          ease: "power3.out",
+        });
       });
       searchRef.current?.focus({ preventScroll: true });
     } else {
@@ -81,16 +92,32 @@ export function BubbleMenu() {
         aria-controls="responsive-bubble-links"
         tabIndex={open ? -1 : 0}
       >
-        <span /><span />
+        <span />
+        <span />
       </button>
-      <div className="responsive-bubble-overlay" id="responsive-bubble-links" ref={overlayRef} aria-hidden={!open} inert={!open}>
-        <button className="responsive-bubble-close" type="button" onClick={() => setOpen(false)} aria-label="Close navigation">
-          <span /><span />
+      <div
+        className="responsive-bubble-overlay"
+        id="responsive-bubble-links"
+        ref={overlayRef}
+        aria-hidden={!open}
+        inert={!open}
+      >
+        <button
+          className="responsive-bubble-close"
+          type="button"
+          onClick={() => setOpen(false)}
+          aria-label="Close navigation"
+        >
+          <span />
+          <span />
         </button>
         <nav aria-label="Main navigation">
           <label className="responsive-menu-search">
             <span className="responsive-menu-search-label">Search</span>
-            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.6" /><path d="m16 16 4.2 4.2" /></svg>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="10.8" cy="10.8" r="6.6" />
+              <path d="m16 16 4.2 4.2" />
+            </svg>
             <input
               ref={searchRef}
               type="search"
@@ -107,13 +134,18 @@ export function BubbleMenu() {
               rel={item.href.startsWith("https://") ? "noreferrer" : undefined}
               key={item.label}
               aria-label={item.ariaLabel ?? item.label}
-              target={item.href.startsWith("https://") ? "_blank" : undefined}
-              rel={item.href.startsWith("https://") ? "noreferrer" : undefined}
-              onClick={() => { setOpen(false); setQuery(""); }}
-              ref={(element) => { if (element) linksRef.current[index] = element; }}
+              onClick={() => {
+                setOpen(false);
+                setQuery("");
+              }}
+              ref={(element) => {
+                if (element) linksRef.current[index] = element;
+              }}
             >
               <span className="responsive-menu-link-label">{item.label}</span>
-              <span className={`responsive-menu-link-number responsive-menu-number-${index % 4}`}>{item.number}.</span>
+              <span className={`responsive-menu-link-number responsive-menu-number-${index % 4}`}>
+                {item.number}.
+              </span>
             </a>
           ))}
           {filteredItems.length === 0 && <p className="responsive-menu-empty">No matching pages</p>}
