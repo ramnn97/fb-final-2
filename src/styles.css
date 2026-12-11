@@ -1579,19 +1579,16 @@
 .client-hero .career-hero-copy > h1 { font-size: clamp(52px, 5.8vw, 84px); line-height: .96; }
 .client-page { --career-blue: #8bb9e8; --career-paper: #f8f8f4; --career-ink: #20242b; --career-muted: #60656d; min-height: 100svh; background: #f8f8f4; color: #20242b; }
 .career-experience.client-page {
-  background-color: #101b35;
-  background-image: linear-gradient(rgba(133, 163, 210, .09) 1px, transparent 1px), linear-gradient(90deg, rgba(133, 163, 210, .09) 1px, transparent 1px);
-  background-size: 170px 170px;
-  color: #f7f7f3;
+  --career-paper: var(--background);
+  background-color: var(--career-paper);
+  background-image: var(--paper-grain);
+  background-size: 180px 180px;
 }
-.client-page .career-experience-nav { border-color: rgba(247,247,243,.16); background: transparent; }
-.client-page .career-experience-brand img { filter: brightness(0) invert(1); }
-.client-page .career-hero h1 { color: #f7f7f3; }
-.client-page .career-hero h1 em { color: #7894ff; }
-.client-page .career-hero-description { color: #c3cede; }
-.client-page .career-nav-cta, .client-page .career-primary-link { background: #f7f7f3; color: #101b35; }
-.client-page .career-nav-cta { color: #101b35 !important; }
-.client-page .career-nav-cta:hover, .client-page .career-primary-link:hover { background: #7894ff; color: #101b35; }
+.client-page .career-hero h1 { color: var(--career-ink); }
+.client-page .career-hero h1 em { color: #1748e8; }
+.client-page .career-hero-description { color: var(--career-muted); }
+.client-page .career-nav-cta, .client-page .career-primary-link { background: #101b35; }
+.client-page .career-nav-cta:hover, .client-page .career-primary-link:hover { background: #1748e8; }
 .client-page .career-hero-art-backdrop { background: linear-gradient(135deg, rgba(220,238,255,.78), rgba(176,211,246,.55), rgba(240,247,255,.8)); }
 .client-page .career-float-card-blue { background: #dceeff; color: #20242b; }
 .client-page .career-float-card-blue strong span { color: #5e91c5; }
